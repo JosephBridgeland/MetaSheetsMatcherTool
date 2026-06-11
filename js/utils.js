@@ -18,7 +18,7 @@ export function colLetter(idx) {
 }
 
 export function normalise(s) {
-  return (s ?? '').replace(/['']/g, "'").replace(/\s+/g, ' ').trim().toLowerCase();
+  return (s ?? '').replace(/['']/g, "'").replace(/'/g, '').replace(/\s+/g, ' ').trim().toLowerCase();
 }
 
 export function logMsg(msg, kind = '') {
