@@ -39,7 +39,7 @@ export async function loadSheet() {
     let headerIdx = -1, pubColIdx = -1;
     outer: for (let r = 0; r < rows.length; r++) {
       for (let c = 0; c < (rows[r] ?? []).length; c++) {
-        if (normalise(rows[r][c]) === 'publication') {
+        if (normalise(rows[r][c]).startsWith('publication')) {
           headerIdx = r; pubColIdx = c; break outer;
         }
       }

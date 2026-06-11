@@ -2,12 +2,16 @@ import { state } from './state.js';
 import { normalise } from './utils.js';
 import { parseSheetPub } from './parser.js';
 
-// Strict: "TechRadar" ≠ "TechRadar Pro".
-// Loose (strict=false): strips trailing "pro" — used as fallback when strict finds nothing.
+// Compares ad-set publication (a) against sheet publication (b).
+// b may include a product-focus suffix (Phase 3 format: "TechRadar Pro Dell Pro").
+// Strict: exact match or b starts with a (prefix). Loose: same after stripping trailing "pro".
 function pubsEqual(a, b, strict = true) {
-  const n = s => normalise(s);
-  const stripPro = s => n(s).replace(/\s+pro$/, '');
-  return strict ? n(a) === n(b) : stripPro(a) === stripPro(b);
+  const na = normalise(a);
+  const nb = normalise(b);
+  if (strict) return na === nb || nb.startsWith(na + ' ');
+  const stripPro = s => s.replace(/\s+pro$/, '');
+  const sa = stripPro(na), sb = stripPro(nb);
+  return sa === sb || sb.startsWith(sa + ' ');
 }
 
 // Searches tab rows for a matching article number + publication name.
